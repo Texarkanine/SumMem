@@ -115,3 +115,13 @@ Implements `creative/creative-nested-repo-paths.md` (option B). This replaces re
 1. The repository of the current directory is the repository. A `--path` or `start` target whose own repository differs is refused with ``not in this repository: `<arg>` `` (exit 1) and nothing is written. This one check also covers `:/../x`.
 2. Inside the nested repository, commands work normally.
 3. Docs: replace the nested-repository bullet and the outside-repository wording; update the troubleshooting rows.
+
+## Rework 6: refuse a store symlink into another repository
+
+Operator rulings on the PR #104 judgment:
+
+1. **Dismiss** PowerShell quoting for apostrophes and typographic quotes. No quoter change.
+2. **Fix** the misfile. When the chosen store's `.summem` resolves into a different repository (outside this tree, or a nested repository), refuse with ``store is not in this repository: `<parent>` ``, exit 1, and write nothing. The parent in the message stays unresolved, so the symlink target is not what gets printed.
+3. **Dismiss** the root-`wake` traceback for a cataloged directory replaced by a symlink to outside the clone. No wake change.
+
+Test: from the outer repository, `note --path :/` with the root `.summem` symlinked at a nested repository exits 1 and creates no note. The existing outside-repository symlink refusal keeps its message. Docs that describe the symlink refusal name the other repository, including a nested one.

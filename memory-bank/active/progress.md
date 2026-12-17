@@ -313,3 +313,10 @@ Require an explicit `--root` or `--path` store flag on `note`, `nap`, `zoom`, `r
 ## 2026-11-19 - QA - COMPLETE (rework 5)
 
 * PASS. tox -e py311 467 passed.
+
+## 2026-12-17 - REWORK 6 - INITIATED
+
+* Completed cycle: rework 5, Level 1, QA PASS. Operator chose rework over archive after judging PR #104.
+* Item 6, PowerShell quoting of apostrophes and typographic quotes: dismiss. A path with a space is the name that happens, and that quoted form already works in PowerShell. A store directory whose name contains `'` or a curly quote is not a case for a second quoter.
+* Item 10: fix. A `.summem` symlink into a nested repository still accepts the note, prints `Saved to :/`, and writes the file into the other repository.
+* Item 11, root `wake` traceback when a cataloged directory is a symlink to outside the clone: dismiss. A clone of a repository that ships this script does not have that layout.
