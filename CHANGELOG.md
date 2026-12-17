@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.15.0](https://github.com/Texarkanine/SumMem/compare/v0.14.0...v0.15.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* require --path on store commands, with git-style :/ root paths ([#104](https://github.com/Texarkanine/SumMem/issues/104))
+
+### Features
+
+* require --path on store commands, with git-style :/ root paths ([#104](https://github.com/Texarkanine/SumMem/issues/104)) ([a03522e](https://github.com/Texarkanine/SumMem/commit/a03522eb71d37d259d2e9bed181d11011f82c22d))
+
 ## [0.14.0](https://github.com/Texarkanine/SumMem/compare/v0.13.0...v0.14.0) (2026-11-08)
 
 
