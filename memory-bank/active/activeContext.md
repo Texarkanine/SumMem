@@ -1,7 +1,7 @@
 # Active Context
 
 **Current Task:** refuse a store symlink into another repository
-**Phase:** BUILD - COMPLETE
+**Phase:** QA - COMPLETE (PASS)
 
 ## What Was Done
 

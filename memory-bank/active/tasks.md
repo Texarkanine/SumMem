@@ -9,3 +9,9 @@
 - **Change:** Compare `find_store_parent` of the resolved `.summem` with the invoking root. A different repository, or no repository, is `store is not in this repository`, exit 1, and nothing is written. The message still names the unresolved parent.
 - **Files:** `summem`, `tests/test_scopes.py`, `docs/user-guide/commands.md`, `docs/user-guide/troubleshooting.md`, `docs/architecture/store.md`, `memory-bank/systemPatterns.md`.
 - **Verify:** the new test failed on the old check (exit 0, `Saved to :/`), then passed. `tox run-parallel` py311–py314 OK (468 tests). `properdocs build --strict` clean.
+
+## QA
+
+- **Result:** PASS (`.qa-validation-status`). KISS, DRY, YAGNI, completeness, regression, integrity, and documentation all pass against the fix above.
+- **Verified:** `tox -e py311` 468 passed; `properdocs build --strict` clean; the new test goes red on the old check.
+- **Advisory (non-blocking):** a `.summem` that is itself a git repository root is now refused where the old lexical check accepted it; not a supported layout, noted for transparency.

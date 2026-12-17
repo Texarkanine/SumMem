@@ -328,3 +328,14 @@ Require an explicit `--root` or `--path` store flag on `note`, `nap`, `zoom`, `r
 ## 2026-12-17 - BUILD - COMPLETE (rework 6)
 
 * A lexical under-root check lets a `.summem` symlink into a nested repository accept the note. `find_store_parent` of the resolved directory catches it. py311–py314: 468 passed. Docs build clean.
+
+## 2026-12-17 - QA - COMPLETE (rework 6, PASS)
+
+* Work completed
+    - Semantically reviewed the rework 6 diff against tasks.md and projectbrief Rework 6: KISS, DRY, YAGNI, completeness, regression, integrity, and documentation all pass.
+    - Wrote `.qa-validation-status` (PASS with one non-blocking advisory) and recorded QA results in `tasks.md`.
+    - Re-verified mechanically: `tox -e py311` 468 passed; `properdocs build --strict` clean.
+* Decisions made
+    - Confirmed both dismissed rulings (PowerShell apostrophe quoting, root-wake catalog-symlink traceback) shipped zero code, as ruled.
+* Insights
+    - The single `find_store_parent` comparison also changes one unstated case: a `.summem` that is itself a git repository root is now refused. Not a supported layout; recorded as a non-blocking advisory.

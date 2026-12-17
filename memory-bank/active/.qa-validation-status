@@ -1,0 +1,16 @@
+PASS
+
+QA review of rework 6 (refuse a store symlink into another repository), 2026-12-17.
+
+Reviewed: diff 8eea906..4ab6023 (`summem`, `tests/test_scopes.py`, `docs/user-guide/commands.md`, `docs/user-guide/troubleshooting.md`, `docs/architecture/store.md`, `memory-bank/systemPatterns.md`, `.summem/notes/20261217T220419Z-c7552a73a1df5d2b`) against `memory-bank/active/tasks.md` and projectbrief Rework 6.
+
+Findings:
+- KISS/DRY/YAGNI: pass. One `find_store_parent` comparison replaces the lexical `is_relative_to` check; reuses existing helpers; both dismissed rulings (PowerShell apostrophe quoting, root-wake traceback) correctly produced zero code.
+- Completeness: pass. Refusal implemented with exact-message test (exit 1, stderr `store is not in this repository: `:/``, no write); all four doc surfaces that name the symlink refusal now name the other repository including a nested one; message names the unresolved parent, not the symlink target.
+- Regression: pass. Error wording unchanged for the outside-repository case; first-note auto-create unaffected (a not-yet-created `.summem` under root resolves to root's own repository); existing outside-repo symlink test untouched and green.
+- Integrity: pass. No debris; the `.summem` note is the repo's own AGENTS.md memory practice.
+- Documentation: pass. `properdocs build --strict` clean (verified).
+- Verification: `tox -e py311` 468 passed (matches the build's matrix claim); the new test asserts exit 1 where the old check exited 0 (`Saved to :/`), so it goes red on the pre-fix code.
+
+Advisory (non-blocking):
+- Behavior delta beyond the stated cases: a `.summem` directory that is itself a git repository root (contains its own `.git`) is now refused, where the old lexical check accepted it. Not a supported layout (the store lives in the git tree by design) and arguably the more correct refusal; noted for transparency only.
