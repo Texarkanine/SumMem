@@ -1,0 +1,1 @@
+resolve_parent refuses a .summem whose resolved directory is another repository, nested or outside; a lexical under-root check still writes the note there.
