@@ -865,6 +865,20 @@ def test_note_refuses_store_symlinked_outside_repo(tmp_path, monkeypatch, capsys
     assert list(outside.iterdir()) == []
 
 
+@pytest.mark.skipif(os.name == "nt", reason="POSIX symlinks")
+def test_note_refuses_store_symlinked_into_nested_repository(tmp_path, monkeypatch, capsys, summem):
+    """A `.summem` symlink into a nested repository is refused and writes nothing."""
+    m = summem
+    outer = init_repo(tmp_path / "r")
+    inner = init_repo(outer / "vendor" / "lib")
+    (outer / ".summem").symlink_to(inner, target_is_directory=True)
+    monkeypatch.chdir(outer)
+    assert m.main(["note", "--path", ":/", "secret fact"]) == 1
+    err = capsys.readouterr().err
+    assert err == "store is not in this repository: `:/`\n"
+    assert not (inner / "notes").exists()
+
+
 def test_start_accepts_root_anchor_and_refuses_outside(tmp_path, monkeypatch, capsys, summem):
     """`start :/dir` works from any subdirectory; `start :/../x` is refused (B12)."""
     m = summem

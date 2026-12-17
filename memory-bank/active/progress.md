@@ -324,3 +324,7 @@ Require an explicit `--root` or `--path` store flag on `note`, `nap`, `zoom`, `r
 ## 2026-12-17 - COMPLEXITY-ANALYSIS - COMPLETE
 
 * Level 1. The misfile is one refusal in `resolve_parent`. Dismissed items add no code.
+
+## 2026-12-17 - BUILD - COMPLETE (rework 6)
+
+* A lexical under-root check lets a `.summem` symlink into a nested repository accept the note. `find_store_parent` of the resolved directory catches it. py311–py314: 468 passed. Docs build clean.

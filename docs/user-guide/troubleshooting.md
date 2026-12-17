@@ -32,7 +32,7 @@ Error messages go to standard error, and the command exits with a non-zero statu
 | `pass --path …` | `note`, `nap`, `zoom`, `recall` | No `--path` was given. Pass `--path :/` for the repository-root store or `--path <file>` for the nearest store. |
 | `unknown path prefix: …` | any `--path` or `start` | The path starts with `:` but not `:/`. Use `:/` for the repository root, or `./:name` for a name that starts with `:`. |
 | `not in this repository: …` | any `--path` or `start` | The path is outside the repository you are in, or inside a nested repository such as a submodule. Point at a directory in this repository, or run the command from inside the nested one. |
-| `store is not in this repository: …` | store commands | The store's `.summem` is a symlink to a directory outside the repository. Make it a real directory. |
+| `store is not in this repository: …` | store commands | The store's `.summem` is a symlink into another repository, outside this tree or inside a nested one. Make it a real directory in this repository. |
 | `Too long: N bytes, limit L. …` | `note`, `nap` | The text is longer than the store's `ENTRY_CHARS`, counted in bytes of UTF-8. |
 | `One line only. Merge the lines.` | `note`, `nap` | The text has a line break. |
 | `note is empty` | `note`, `nap` | There is no text. |

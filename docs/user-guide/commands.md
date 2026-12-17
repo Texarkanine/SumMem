@@ -25,7 +25,7 @@ That output is what `.summem/summem -h` (or `--help` or `help`) prints.
 - **`:/path`** is relative to the repository root, from any working directory. **`:/`** alone is the root store.
 - **Any other path** is relative to the current directory. Absolute paths work too.
 - **Any other leading `:`** is reserved and refused with `unknown path prefix`. Write a name that really starts with `:` as `./:name`.
-- **The repository you are in is the repository**, as in git. A path outside it (such as `:/../x`), or inside a nested repository such as a submodule, is refused with `not in this repository` and exit status `1`. So is a `.summem` that is a symlink to a directory elsewhere. To use a nested repository's store, run the command from inside that repository.
+- **The repository you are in is the repository**, as in git. A path outside it (such as `:/../x`), or inside a nested repository such as a submodule, is refused with `not in this repository` and exit status `1`. So is a `.summem` symlink whose target is in another repository, outside this tree or inside a nested one. To use a nested repository's store, run the command from inside that repository.
 
 A store command with no `--path` writes nothing and exits with status `2`, before any repository check. `wake` takes an optional `--path` and walks up from the current directory when `--path` is omitted.
 
