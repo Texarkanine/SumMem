@@ -339,3 +339,7 @@ Require an explicit `--root` or `--path` store flag on `note`, `nap`, `zoom`, `r
     - Confirmed both dismissed rulings (PowerShell apostrophe quoting, root-wake catalog-symlink traceback) shipped zero code, as ruled.
 * Insights
     - The single `find_store_parent` comparison also changes one unstated case: a `.summem` that is itself a git repository root is now refused. Not a supported layout; recorded as a non-blocking advisory.
+
+## 2026-12-17 - QA - COMPLETE (leaving for archive)
+
+* Rework 6 QA is the last cycle. Highest classification across cycles is Level 2. Archive is next.
