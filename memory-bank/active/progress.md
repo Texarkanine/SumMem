@@ -2,7 +2,7 @@
 
 Require an explicit `--root` or `--path` store flag on `note`, `nap`, `zoom`, `recall`, and `surgery.py`, format all printed paths relative to the git root, hide empty child stores from root-wake catalogs, make `-h`/`--help`/`help` unconditionally side-effect-free, and update prompt, `AGENTS.md`, `README.md`, and docs surfaces ([Texarkanine/SumMem#103](https://github.com/Texarkanine/SumMem/issues/103)).
 
-**Complexity:** Level 2
+**Complexity:** Level 1
 
 ## 2026-11-19 - COMPLEXITY-ANALYSIS - COMPLETE
 
@@ -320,3 +320,7 @@ Require an explicit `--root` or `--path` store flag on `note`, `nap`, `zoom`, `r
 * Item 6, PowerShell quoting of apostrophes and typographic quotes: dismiss. A path with a space is the name that happens, and that quoted form already works in PowerShell. A store directory whose name contains `'` or a curly quote is not a case for a second quoter.
 * Item 10: fix. A `.summem` symlink into a nested repository still accepts the note, prints `Saved to :/`, and writes the file into the other repository.
 * Item 11, root `wake` traceback when a cataloged directory is a symlink to outside the clone: dismiss. A clone of a repository that ships this script does not have that layout.
+
+## 2026-12-17 - COMPLEXITY-ANALYSIS - COMPLETE
+
+* Level 1. The misfile is one refusal in `resolve_parent`. Dismissed items add no code.
